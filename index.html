@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hola Mundo — Solvers</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    height: 100vh; font-family: 'Segoe UI', system-ui, sans-serif;
+    transition: background 1.5s ease; overflow: hidden;
+  }
+  .container { text-align: center; }
+  #greeting {
+    font-size: clamp(3rem, 10vw, 8rem); font-weight: 900;
+    letter-spacing: -2px; transition: color 1.5s ease;
+    cursor: pointer; user-select: none;
+  }
+  #chars {
+    font-size: clamp(1.5rem, 4vw, 3rem); margin-top: 1rem;
+    opacity: 0.7; letter-spacing: 8px; transition: color 1.5s ease;
+    font-weight: 300;
+  }
+  #sub {
+    font-size: 0.9rem; margin-top: 2rem; opacity: 0.4;
+    transition: color 1.5s ease; letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div id="greeting">Hola Mundo</div>
+  <div id="chars"></div>
+  <div id="sub">click para cambiar ✦ deployed by silvana</div>
+</div>
+<script>
+const greetings = [
+  "Hola Mundo", "Hello World", "こんにちは世界", "مرحبا بالعالم",
+  "Привет мир", "Γεια σου Κόσμε", "שלום עולם", "สวัสดีชาวโลก",
+  "你好世界", "안녕하세요 세계", "Habari Dunia", "Xin chào Thế giới",
+  "Сайн уу Дэлхий", "ꦲꦭꦺꦴ​ꦢꦸꦤꦶꦪ", "Saluton Mondo",
+  "हैलो वर्ल्ड", " হ্যালো ওয়ার্ল্ড", "ہیلو دنیا", "Салом Ҷаҳон"
+];
+const alphabets = [
+  "あいうえおかきくけこ", "αβγδεζηθικ", "абвгдежзик",
+  "אבגדהוזחטי", "กขฃคฅฆงจฉช", "가나다라마바사아자차",
+  "अआइईउऊऋएऐओ", "ابتثجحخدذر", "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾ",
+  "ꀀꀁꀂꀃꀄꀅꀆꀇꀈꀉ", "ⰀⰁⰂⰃⰄⰅⰆⰇⰈⰉ", "ĀĒĪŌŪāēīōū",
+  "ΔΩΣΠΦΨΞΘΛζ", "ᄀᄁᄂᄃᄄᄅᄆᄇᄈᄉ",
+  "𐌀𐌁𐌂𐌃𐌄𐌅𐌆𐌇𐌈𐌉", "ꡀꡁꡂꡃꡄꡅꡆꡇꡈꡉ"
+];
+
+function randColor() {
+  const h = Math.random() * 360;
+  return `hsl(${h}, 70%, 55%)`;
+}
+function darkFrom(h) {
+  const match = h.match(/hsl\((\d+\.?\d*)/);
+  const hue = match ? parseFloat(match[1]) : 0;
+  return `hsl(${hue}, 25%, 8%)`;
+}
+
+let idx = 0;
+function cycle() {
+  idx = (idx + 1) % greetings.length;
+  const fg = randColor();
+  const bg = darkFrom(fg);
+  const charSet = alphabets[Math.floor(Math.random() * alphabets.length)];
+  const shuffled = charSet.split('').sort(() => Math.random() - 0.5).join(' ');
+
+  document.body.style.background = bg;
+  document.getElementById('greeting').style.color = fg;
+  document.getElementById('greeting').textContent = greetings[idx];
+  document.getElementById('chars').style.color = fg;
+  document.getElementById('chars').textContent = shuffled;
+  document.getElementById('sub').style.color = fg;
+}
+
+cycle();
+setInterval(cycle, 3000);
+document.getElementById('greeting').addEventListener('click', cycle);
+</script>
+</body>
+</html>
